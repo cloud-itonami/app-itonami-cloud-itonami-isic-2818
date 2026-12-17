@@ -8,17 +8,23 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace appendAuditEntry {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    actionType: {
-      displayName: 'ActionType';
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    actorIdentity: {
-      displayName: 'ActorIdentity';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    codebookDigest: {
+      displayName: 'CodebookDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -35,18 +41,6 @@ export namespace appendAuditEntry {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    entryTimestamp: {
-      displayName: 'EntryTimestamp';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -59,10 +53,34 @@ export namespace appendAuditEntry {
       nullable: false;
       type: 'string';
     };
-    payloadHash: {
-      displayName: 'PayloadHash';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    revisionLabel: {
+      displayName: 'RevisionLabel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeCode: {
+      displayName: 'SchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -80,26 +98,32 @@ export namespace appendAuditEntry {
   };
 
   /**
-   * Append an immutable entry to the audit ledger recording a governance action or state transition.
+   * Confirm ISIC-2818 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
-    readonly actionType: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
 
-    readonly actorIdentity: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
-
-    readonly entryTimestamp: ActionParam.PrimitiveType<'timestamp'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly payloadHash?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,67 +133,70 @@ export namespace appendAuditEntry {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Append an immutable entry to the audit ledger recording a governance action or state transition.
+     * Confirm ISIC-2818 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: appendAuditEntry.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<appendAuditEntry.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Append an immutable entry to the audit ledger recording a governance action or state transition.
+ * Confirm ISIC-2818 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} actionType
- * @param {ActionParam.PrimitiveType<"string">} actorIdentity
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"timestamp">} entryTimestamp
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [payloadHash]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface appendAuditEntry extends ActionDefinition<appendAuditEntry.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'appendAuditEntry';
-    description: 'Append an immutable entry to the audit ledger recording a governance action or state transition.';
-    displayName: 'Append Audit Ledger Entry';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm ISIC-2818 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      AuditLedgerEntry: {
+      Isic2818SchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: appendAuditEntry.ParamsDefinition;
-    rid: 'ri.action.append-audit-entry';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'append-audit-entry';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: appendAuditEntry.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'appendAuditEntry';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'append-audit-entry';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const appendAuditEntry: appendAuditEntry = {
-  apiName: 'appendAuditEntry',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'append-audit-entry',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };
