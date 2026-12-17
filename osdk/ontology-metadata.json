@@ -996,7 +996,7 @@
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).",
           "displayName": "Egress Permitted",
           "required": false,
           "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
@@ -1007,7 +1007,7 @@
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
+          "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE.",
           "displayName": "Execution Mode",
           "required": false,
           "rid": "ri.interface.DomainGovernedArtifact.executionMode",
@@ -1018,7 +1018,7 @@
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
+          "description": "Governance status label of the artifact.",
           "displayName": "Governance Status",
           "required": false,
           "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
@@ -1029,7 +1029,7 @@
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "description": "SHA-256 of the last VALIDATE_ONLY result.",
           "displayName": "Validation Digest",
           "required": false,
           "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
@@ -1038,7 +1038,7 @@
       },
       "allPropertiesV2": {},
       "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-cloud-itonami-isic-2818 under ADR-2608130100 and ADR-0093.",
+      "description": "west-manifest gov/DomainGovernedArtifact (governance-core a209aca5): Governance shell carried by every governed artifact: digest of the last validation, execution mode, whether egress was permitted, and governance status. Replaces the per-repo DomainGovernedArtifact copies.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
@@ -1049,7 +1049,7 @@
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).",
           "displayName": "Egress Permitted",
           "required": false,
           "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
@@ -1060,7 +1060,7 @@
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
+          "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE.",
           "displayName": "Execution Mode",
           "required": false,
           "rid": "ri.interface.DomainGovernedArtifact.executionMode",
@@ -1071,7 +1071,7 @@
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
+          "description": "Governance status label of the artifact.",
           "displayName": "Governance Status",
           "required": false,
           "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
@@ -1082,7 +1082,7 @@
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "description": "SHA-256 of the last VALIDATE_ONLY result.",
           "displayName": "Validation Digest",
           "required": false,
           "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
@@ -2219,7 +2219,7 @@
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+      "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).",
       "displayName": "Egress Permitted",
       "rid": "ri.spt.egressPermitted",
       "typeClasses": []
@@ -2229,7 +2229,7 @@
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
+      "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE.",
       "displayName": "Execution Mode",
       "rid": "ri.spt.executionMode",
       "typeClasses": []
@@ -2239,7 +2239,7 @@
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
+      "description": "Governance status label of the artifact.",
       "displayName": "Governance Status",
       "rid": "ri.spt.governanceStatus",
       "typeClasses": []
@@ -2249,7 +2249,7 @@
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+      "description": "SHA-256 of the last VALIDATE_ONLY result.",
       "displayName": "Validation Digest",
       "rid": "ri.spt.validationDigest",
       "typeClasses": []
